@@ -1,3 +1,5 @@
+const allowedTopics = new Set(["Учебный вопрос", "Техническая проблема", "Другое"]);
+
 const limits = {
   name: 60,
   email: 120,
@@ -54,6 +56,10 @@ export default {
       return json({ error: "Некорректные данные формы." }, 400);
     }
 
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return json({ error: "Некорректные данные формы." }, 400);
+    }
+
     // Скрытое поле заполняют простые спам-боты. Для них возвращаем успех,
     // но сообщение в Telegram не отправляем.
     if (normalize(body.website, 200)) {
@@ -63,6 +69,7 @@ export default {
     const name = normalize(body.name, limits.name);
     const email = normalize(body.email, limits.email).toLowerCase();
     const phone = normalize(body.phone, limits.phone);
+    const topic = typeof body.topic === "string" ? body.topic : "";
     const message = normalize(body.message, limits.message);
     const consent = body.consent === true;
 
@@ -74,6 +81,9 @@ export default {
     }
     if (!isPhone(phone)) {
       return json({ error: "Проверьте формат телефона." }, 400);
+    }
+    if (!allowedTopics.has(topic)) {
+      return json({ error: "Выберите корректную тему обращения." }, 400);
     }
     if (message.length < 10) {
       return json({ error: "Сообщение должно содержать минимум 10 символов." }, 400);
@@ -101,6 +111,7 @@ export default {
       `Имя: ${name}`,
       `Email: ${email}`,
       `Телефон: ${phone || "не указан"}`,
+      `Тема обращения: ${topic}`,
       "",
       "Сообщение:",
       message,

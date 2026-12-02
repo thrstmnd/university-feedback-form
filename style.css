@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
-  --background: #eef3f8;
+  --background: #f3f0e5;
   --surface: #ffffff;
-  --text: #182230;
-  --muted: #617083;
-  --primary: #155eef;
-  --primary-hover: #004eeb;
-  --border: #d7e0ea;
+  --text: #20332b;
+  --muted: #56685c;
+  --primary: #24634d;
+  --primary-hover: #174937;
+  --border: #d3ddd3;
   --success-bg: #eaf8ef;
   --success-text: #176b3a;
   --error-bg: #fff0f0;
@@ -22,7 +22,7 @@ body {
   margin: 0;
   min-width: 320px;
   background:
-    radial-gradient(circle at top left, rgba(21, 94, 239, 0.14), transparent 34rem),
+    radial-gradient(circle at top left, rgba(36, 99, 77, 0.16), transparent 34rem),
     var(--background);
   color: var(--text);
 }
@@ -40,15 +40,15 @@ body {
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   overflow: hidden;
   background: var(--surface);
-  border: 1px solid rgba(215, 224, 234, 0.8);
+  border: 1px solid rgba(211, 221, 211, 0.8);
   border-radius: 24px;
-  box-shadow: 0 24px 70px rgba(31, 48, 74, 0.14);
+  box-shadow: 0 24px 70px rgba(32, 51, 43, 0.14);
 }
 
 .contact-card__intro {
   padding: 56px 46px;
   color: #ffffff;
-  background: linear-gradient(145deg, #0b4ecc, #173d8f);
+  background: linear-gradient(145deg, #285844, #16392e);
 }
 
 .eyebrow {
@@ -57,7 +57,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #bcd4ff;
+  color: #dce8b6;
 }
 
 h1 {
@@ -68,7 +68,7 @@ h1 {
 
 .contact-card__intro > p:not(.eyebrow) {
   margin: 0;
-  color: #dbe7ff;
+  color: #e5edde;
   line-height: 1.7;
 }
 
@@ -83,7 +83,7 @@ h1 {
 .advantages li {
   position: relative;
   padding-left: 28px;
-  color: #eef4ff;
+  color: #f2f5e8;
   line-height: 1.5;
 }
 
@@ -91,14 +91,14 @@ h1 {
   content: "✓";
   position: absolute;
   left: 0;
-  color: #8fb7ff;
+  color: #d9e7a9;
   font-weight: 800;
 }
 
 .contact-form {
   display: grid;
-  gap: 20px;
-  padding: 48px;
+  gap: 16px;
+  padding: 36px 44px;
 }
 
 .field {
@@ -122,13 +122,14 @@ label span[aria-hidden="true"] {
 }
 
 input,
-textarea {
+textarea,
+select {
   width: 100%;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 13px 14px;
   color: var(--text);
-  background: #fbfcfe;
+  background: #fbfcf8;
   font: inherit;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
@@ -136,18 +137,20 @@ textarea {
 
 textarea {
   resize: vertical;
-  min-height: 132px;
+  min-height: 110px;
 }
 
 input:focus,
-textarea:focus {
+textarea:focus,
+select:focus {
   border-color: var(--primary);
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(21, 94, 239, 0.12);
+  box-shadow: 0 0 0 4px rgba(36, 99, 77, 0.15);
 }
 
 input:user-invalid,
-textarea:user-invalid {
+textarea:user-invalid,
+select:user-invalid {
   border-color: #d92d20;
 }
 
@@ -161,7 +164,7 @@ small,
   display: flex;
   align-items: flex-start;
   gap: 11px;
-  color: #445064;
+  color: #445d50;
   font-size: 0.92rem;
   font-weight: 500;
   line-height: 1.45;
@@ -224,6 +227,18 @@ button:disabled {
   height: 1px;
   overflow: hidden;
 }
+
+ .contact-card__intro > .student-credit {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.25);
+  font-size: .9rem;
+  color: #e5edde;
+}
+
+select { cursor: pointer; }
+select:invalid { color: var(--muted); }
+select option { color: var(--text); }
 
 @media (max-width: 760px) {
   .contact-card {
